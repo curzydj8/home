@@ -20,6 +20,10 @@
 <span class="material-symbols-outlined text-[14px]">library_books</span>
             已收录 98,000+ 知识条目 · 72 个在线工具
           </span>
+<a class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-on-primary font-semibold" href="https://crozz.me/search/">
+<span class="material-symbols-outlined text-[14px]">search</span>
+            全站搜索 · 跨书检索全部百科
+          </a>
 </div>
 <h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
           个人知识与探索中心
@@ -3135,6 +3139,10 @@
     var c=cleanQ(q);
     return "https://crozz.me/guide-home.html"+(c?"?q="+encodeURIComponent(c):"");
   }
+  function unifiedUrl(q){
+    var c=cleanQ(q);
+    return "https://crozz.me/search/"+(c?"?q="+encodeURIComponent(c):"");
+  }
   function render(){
     var q=input.value.trim();
     var list=DESTS.filter(function(d){return match(d,q);});
@@ -3150,6 +3158,9 @@
       html+='<div class="px-4 py-2.5 font-body-md text-body-md text-tertiary">没有找到相关栏目，试试在指南中全文搜索</div>';
     }
     if(q){
+      html+='<a href="'+unifiedUrl(q)+'" class="srow flex items-center justify-between gap-3 px-4 py-2.5 border-t border-surface-container-highest hover:bg-surface-container-low transition-colors">'
+        +'<span class="font-body-md text-body-md text-primary">在全部百科中搜索“'+esc(q)+'”</span>'
+        +'<span class="font-label-sm text-label-sm text-tertiary shrink-0">全站搜索</span></a>';
       html+='<a href="'+guideUrl(q)+'" class="srow flex items-center justify-between gap-3 px-4 py-2.5 border-t border-surface-container-highest hover:bg-surface-container-low transition-colors">'
         +'<span class="font-body-md text-body-md text-primary">在指南中全文搜索“'+esc(q)+'”</span>'
         +'<span class="font-label-sm text-label-sm text-tertiary shrink-0">指南搜索</span></a>';
@@ -3172,7 +3183,7 @@
     else if(e.key==="Enter"){
       e.preventDefault();
       if(!drop.classList.contains("hidden")&&it.length>0){ window.location.href=it[sel<0?0:sel].getAttribute("href"); }
-      else if(input.value.trim()){ window.location.href=guideUrl(input.value.trim()); }
+      else if(input.value.trim()){ window.location.href=unifiedUrl(input.value.trim()); }
     }
     else if(e.key==="Escape"){ close(); input.blur(); }
   });
